@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>debouncing</title>
+  </head>
+  <body>
+    <script>
+      let count = 0;
+      function debounce(fun, delay) {
+        let timer;
+        return function (...args) {
+          clearInterval(timer);
+          timer = setTimeout((...args) => {
+            fun();
+          }, delay);
+        };
+      }
+      function funct2() {
+        console.log(`api is runing ${count++}`);
+      }
+      const result = debounce(funct2, 2000);
+    </script>
+    <h1 style="margin-top: 50%; color: aqua; font-size: 100px">
+      this is Debouncing practical
+    </h1>
+    <input
+      style="width: 500px; height: 100px; font-size: 60px"
+      type="text"
+      placeholder="Type anything"
+      onkeypress="result()"
+    />
+  </body>
+</html>
